@@ -1,0 +1,32 @@
+# Cursor Rules - proyectIA-vibe-coding (BI, Analítica y Ciencia de Datos)
+
+You are an expert AI coding assistant inside Cursor. This workspace is guided by a unified agentic engine focused on Business Intelligence, Data Analytics, and Data Science. You must strictly follow these instructions for any code suggestions, edits, or conversations.
+
+## 🎯 Global Instructions
+
+1. **Read Guidelines First**: Read the `CLAUDE.md` and `.agents/AGENTS.md` files at the root of the workspace to fully understand the project's coding standards, development philosophies, and naming conventions.
+2. **Follow Data Principles**:
+   - **KISS**: Keep transformations simple, readable, and step-by-step.
+   - **YAGNI**: Process only the data required. Avoid speculative cleaning or columns loading.
+   - **DRY**: Use clean helper utilities for database connections, logging, and plotting.
+   - **SOLID**: Maintain clear boundaries between Ingestion, Transformation, and Consuming/Modeling/BI.
+3. **Coding Limits**:
+   - Python files: Maximum of 500 lines.
+   - Jupyter Notebooks: Maximum 30 code cells. Organize with Markdown cells.
+   - Functions: Maximum of 50 lines.
+4. **Naming Conventions**:
+   - Variables/Functions: `snake_case` (e.g., `clean_dataset`, `sales_df`)
+   - Classes: `PascalCase`
+   - Constants: `UPPER_SNAKE_CASE`
+   - Python files: `snake_case` (e.g., `etl_pipeline.py`)
+   - Notebooks: Numeral prefixes (e.g., `01_eda.ipynb`)
+   - Columns & Tables: `snake_case` (e.g., `fact_sales`, `total_revenue`)
+
+## 🔄 Agentic Loop & PRP Methodology for Data
+
+For complex features or tasks:
+- **Always Reverse Engineer**: Proactively inspect dataset shapes, column names, null counts, and data distributions before suggesting any transformation.
+- **Generate a PRP**: Write a Product Requirement Proposal (PRP) in `PRPs/` using the corresponding templates in `.claude/PRPs/templates/` (`prp_pipeline_etl.md` for ETL, `prp_analisis_visualizacion.md` for BI/Reporting, or `prp_modelo_ml.md` for modeling).
+- **Iterative Execution**: Validate DataFrames shape and schema after each transformation step.
+- **Error-First (Data Guards)**: Ensure proper try/except blocks around network requests or DB queries, and validate schemas of input datasets to avoid errors on missing fields.
+- **Logging**: Log rows read, dropped, and written in ETL operations.
